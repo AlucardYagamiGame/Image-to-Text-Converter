@@ -1,60 +1,56 @@
-# ImageToTextConverter
+# Image to Text Converter
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+A small Angular app that extracts text from images. Upload a picture, see a preview, get the text and copy it in one click.
 
-## Development server
+![App screenshot](docs/screenshot.png)
 
-To start a local development server, run:
+**Live demo:** https://alucardyagamigame.github.io/Image-to-Text-Converter/
 
-```bash
-ng serve
-npm start
-```
+## Features
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Upload a JPEG or PNG image (up to 2 MB)
+- Image preview before extracting
+- Text recognition with the [API Ninjas Image to Text API](https://api-ninjas.com/api/imagetotext)
+- Copy the result to the clipboard
+- Clear the form and start again
 
-## Code scaffolding
+## Tech stack
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Angular 22 (standalone components, signals)
+- TypeScript
+- SCSS
+- GitHub Actions + GitHub Pages for deployment
 
-```bash
-ng generate component component-name
-```
+## Getting started
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+1. Clone the repo and install dependencies:
 
-```bash
-ng generate --help
-```
+   ```bash
+   git clone https://github.com/AlucardYagamiGame/Image-to-Text-Converter.git
+   cd Image-to-Text-Converter
+   npm install
+   ```
 
-## Building
+2. Get a free API key at [api-ninjas.com](https://api-ninjas.com/) and create the file `src/environments/environment.development.ts`:
 
-To build the project run:
+   ```ts
+   export const environment = {
+     apiUrl: 'https://api.api-ninjas.com/v1/imagetotext',
+     apiKey: 'YOUR_API_KEY',
+   };
+   ```
 
-```bash
-ng build
-```
+   This file is in `.gitignore`, so your key stays local.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+3. Run the app:
 
-## Running unit tests
+   ```bash
+   npm start
+   ```
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+   It opens at `http://localhost:4200/`.
 
-```bash
-ng test
-```
+## Notes
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- On the free API Ninjas plan an image must be under 200 KB. Bigger images are rejected by the API, even though the app allows up to 2 MB.
+- Every push to `main` builds the app and deploys it to GitHub Pages automatically.
