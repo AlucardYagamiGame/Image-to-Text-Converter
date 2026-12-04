@@ -1,8 +1,38 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+
+const MAX_SIZE = 2 * 1024 * 1024;
+const ALLOWED_TYPES = ['image/jpeg', 'image/png'];
 
 @Component({
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
-export class App {}
+export class App {
+  protected readonly errorMessage = signal('');
+  protected readonly selectedFile = signal<File | null>(null);
+
+  protected onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+
+    if (!file) {
+      return;
+    }
+
+    if (!ALLOWED_TYPES.includes(file.type)) {
+      this.errorMessage.set('Only JPEG or PNG files are allowed');
+      this.selectedFile.set(null);
+      return;
+    }
+
+    if (file.size > MAX_SIZE) {
+      this.errorMessage.set('File is larger than 2 MB');
+      this.selectedFile.set(null);
+      return;
+    }
+
+    this.errorMessage.set('');
+    this.selectedFile.set(file);
+  }
+}

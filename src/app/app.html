@@ -1,1 +1,20 @@
-<h1>Image to Text Converter</h1>
+<main>
+  <h1>Image to Text Converter</h1>
+
+  <div>
+    <input type="file" accept="image/jpeg, image/png" (change)="onFileSelected($event)" />
+    <p>Formats: JPEG or PNG, to 2 MB</p>
+  </div>
+
+  @if (errorMessage()) {
+    <p style="color: red">{{ errorMessage() }}</p>
+  }
+
+  <img alt="Preview" />
+
+  <button type="button">Extract text</button>
+
+  <textarea readonly></textarea>
+
+  <button type="button">Copy</button>
+</main>
