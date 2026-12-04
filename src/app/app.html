@@ -10,7 +10,9 @@
     <p style="color: red">{{ errorMessage() }}</p>
   }
 
-  <img alt="Preview" />
+  @if (previewUrl()) {
+    <img [src]="previewUrl()" alt="Preview" style="max-width: 350px; display: block;" />
+  }
 
   <button type="button">Extract text</button>
 
