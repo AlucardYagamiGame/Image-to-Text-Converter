@@ -1,4 +1,5 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { Ocr } from './ocr';
 
 const MAX_SIZE = 2 * 1024 * 1024;
 const ALLOWED_TYPES = ['image/jpeg', 'image/png'];
@@ -9,9 +10,11 @@ const ALLOWED_TYPES = ['image/jpeg', 'image/png'];
   templateUrl: './app.html',
 })
 export class App {
+  private readonly ocr = inject(Ocr);
   protected readonly errorMessage = signal('');
   protected readonly selectedFile = signal<File | null>(null);
   protected readonly previewUrl = signal<string | null>(null);
+  protected readonly text = signal('');
 
   protected onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
@@ -43,5 +46,13 @@ export class App {
       this.previewUrl.set(reader.result as string);
     };
     reader.readAsDataURL(file);
+  }
+
+  protected extractText(): void {
+    const file = this.selectedFile();
+    if (!file) {
+      return;
+    }
+    this.ocr.extractText(file).subscribe((text) => this.text.set(text));
   }
 }

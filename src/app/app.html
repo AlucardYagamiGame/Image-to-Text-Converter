@@ -14,9 +14,9 @@
     <img [src]="previewUrl()" alt="Preview" style="max-width: 350px; display: block;" />
   }
 
-  <button type="button">Extract text</button>
+  <button type="button" (click)="extractText()">Extract text</button>
 
-  <textarea readonly></textarea>
+  <textarea readonly [value]="text()"></textarea>
 
   <button type="button">Copy</button>
 </main>
