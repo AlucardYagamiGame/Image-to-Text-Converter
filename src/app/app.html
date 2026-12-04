@@ -2,7 +2,12 @@
   <h1>Image to Text Converter</h1>
 
   <div>
-    <input type="file" accept="image/jpeg, image/png" (change)="onFileSelected($event)" />
+    <input
+      #fileInput
+      type="file"
+      accept="image/jpeg, image/png"
+      (change)="onFileSelected($event)"
+    />
     <p>Formats: JPEG or PNG, to 2 MB</p>
   </div>
 
@@ -11,7 +16,7 @@
   }
 
   @if (previewUrl()) {
-    <img [src]="previewUrl()" alt="Preview" style="max-width: 350px; display: block;" />
+    <img [src]="previewUrl()" alt="Preview" style="max-width: 350px; display: block" />
   }
 
   <button type="button" (click)="extractText()">Extract text</button>
@@ -19,4 +24,6 @@
   <textarea readonly [value]="text()"></textarea>
 
   <button type="button" (click)="copyText()">Copy</button>
+
+  <button type="button" (click)="clear(fileInput)">Clear</button>
 </main>

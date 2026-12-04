@@ -59,4 +59,12 @@ export class App {
   protected copyText(): void {
     navigator.clipboard.writeText(this.text());
   }
+
+  protected clear(fileInput: HTMLInputElement): void {
+    this.selectedFile.set(null);
+    this.previewUrl.set(null);
+    this.text.set('');
+    this.errorMessage.set('');
+    fileInput.value = '';
+  }
 }
