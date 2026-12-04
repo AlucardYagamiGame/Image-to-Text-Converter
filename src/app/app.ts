@@ -55,4 +55,8 @@ export class App {
     }
     this.ocr.extractText(file).subscribe((text) => this.text.set(text));
   }
+
+  protected copyText(): void {
+    navigator.clipboard.writeText(this.text());
+  }
 }
