@@ -22,6 +22,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: sed -i "s/Ninjas_api_key/${{ secrets.APIKEY }}/" src/environments/environment.ts
       - run: npx ng build --base-href /Image-to-Text-Converter/
       - uses: actions/upload-pages-artifact@v5
         with:

@@ -53,7 +53,11 @@ export class App {
     if (!file) {
       return;
     }
-    this.ocr.extractText(file).subscribe((text) => this.text.set(text));
+    this.errorMessage.set('');
+    this.ocr.extractText(file).subscribe({
+      next: (text) => this.text.set(text),
+      error: () => this.errorMessage.set('Failed to extract text. Please try again.'),
+    });
   }
 
   protected copyText(): void {
